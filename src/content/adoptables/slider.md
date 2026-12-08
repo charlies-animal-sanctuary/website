@@ -2,24 +2,35 @@
 name: Sadie (Slider)
 species: Dog
 sex: Female
-age: 8 weeks
+age: 6 Months
 size: ''
-status: Adopted
-photo: ../../assets/animals/20260809_174403.jpg
+status: Available
+photo: ../../assets/animals/IMG_20261207_195511.jpg
 gallery:
+  - ../../assets/animals/IMG_20261207_195506.jpg
+  - ../../assets/animals/IMG_20261207_195515.jpg
+  - ../../assets/animals/20260809_174403.jpg
   - ../../assets/animals/20260808_130015.jpg
   - ../../assets/animals/Messenger_creation_739FFEEC.jpeg
   - ../../assets/animals/Screenshot_20260804_091704_Gallery.jpg
 bio: |-
-  I'm Slider. I'm an eight-week-old Northern mix from Manitoba, and I'm a curious little girl with a very important job: keeping up with my siblings and investigating absolutely everything.
+  Hi! I'm Sadie, although some of you might remember me as Slider, one of Nakken's nine baseball puppies from Northern Manitoba. I'm now about six months old, and I'm looking for my forever family once again.
 
-  I'm playful, adventurous, and always interested in whatever is happening around me. I can run and play with the best of them, but I'm also smart enough to know when it's time for a cuddle break. After all, exploring is hard work, and someone has to keep the humans occupied with puppy snuggles.
+  I was adopted as a little puppy, but unfortunately, my family's circumstances mean that I'm coming back to the rescue. They are absolutely heartbroken, but there's an older cat who hasn't adjusted well to having a puppy around, and they've made the difficult decision to find me a home that's a better fit for my needs.
 
-  I'm very sweet and love attention, and I have a face that tends to give away exactly what I'm thinking. My foster family says I'm very pretty, but I prefer to let my extremely expressive eyebrows do the talking.
+  I've always been a curious little girl with an adventurous spirit. I love to play, explore, and investigate what's happening around me, but I'm also a big fan of cuddle breaks. After all, exploring is hard work!
 
-  I'm also great with dogs, kids, and cats, so I'm ready to make friends with just about everyone I meet. If you're looking for a happy little adventurer who can keep up with the fun and then happily curl up beside you afterward, I think we might be a perfect match.
+  I'm a very sweet and affectionate girl who loves absolutely everyone. I love attention, and I have a face that tends to give away exactly what I'm thinking. My foster family has always said I'm very pretty, but I prefer to let my expressive eyebrows do the talking.
+
+  I've learned quite a bit since leaving the rescue. I'm fully house-trained and crate-trained, so I've already got some of the harder parts of puppyhood figured out. I'm still a young girl with plenty of growing and learning ahead of me, but I've got a great foundation to build on.
+
+  I grew up surrounded by other dogs, cats, and children, and I'm always happy to make new friends. I'd love a family who has the time to continue my training, include me in their daily lives, and share some adventures with me.
+
+  I'm up to date on my vaccinations, have received full vet care, and I'm an overall healthy and happy girl! My spay is scheduled for December 21 and is included in my adoption fee, but I'm told this can be adjusted if the timing doesn't work for my new family!
+
+  My first chapter didn't quite go as planned, but that hasn't changed my love for people or my enthusiasm for life. I've got a whole lifetime of adventures, cuddles, and love ahead of me, and I'm hoping to find someone who wants to share all of that with me.
 temperament: []
-adoption_fee: $650 - includes spay once she is old enough
-adopted_date: 2026-08-15T11:00
-featured: false
+adoption_fee: $650 - includes spay and microchip
+adopted_date: ''
+featured: true
 ---
