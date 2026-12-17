@@ -36,6 +36,17 @@ settings.
 Applications, surrender requests, and contact messages all arrive in the
 sanctuary Gmail inbox. Replying to the email replies straight to the person.
 
+Adoption and foster applications use the same questions — the email's subject
+line tells you which is which: **"Adoption application"** or **"Foster
+application"**.
+
+## The Foster page
+
+Fostering has its own page in the menu, right after Adopt, with your text,
+your picture, and the "Apply to foster" button. It isn't in the admin — it's
+not an animal, so please don't add it as one. To change the wording or the
+picture, message Faraaz and it's a quick swap.
+
 ## The status field is the whole system
 
 - **Coming soon** — for animals who aren't ready to be adopted *yet*

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ApplicationForm from '../../components/ApplicationForm.astro';
+import { site } from '../../config/site';
+
+// Same application as /apply, in foster mode (questions live in
+// ApplicationForm). Reached from the Foster page's one button; not in nav.
+const { apply, foster } = site.copy;
+---
+
+<BaseLayout title={foster.applyTitle}>
+  <section class="section">
+    <div class="container">
+      <a class="back-link" href="/foster">← About fostering</a>
+      <h1>{foster.applyTitle}</h1>
+      <p class="intro">{apply.intro}</p>
+      <p class="note">{foster.applyNote}</p>
+      <ApplicationForm mode="foster" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    margin-bottom: var(--space-4);
+    font-weight: 600;
+  }
+
+  .intro {
+    margin-top: var(--space-3);
+    font-size: 1.15rem;
+    max-width: 60ch;
+  }
+
+  .note {
+    margin-block: var(--space-3) var(--space-4);
+    max-width: 60ch;
+  }
+</style>

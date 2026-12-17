@@ -108,7 +108,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     cursor: pointer;
   }
 
-  @media (max-width: 800px) {
+  /* 860px, not the pages' 800px: with seven links + Donate the single row
+     needs ~834px (measured 2026-12-16), so iPad-portrait widths (820/834)
+     get the Menu button instead of an accidental two-row header */
+  @media (max-width: 860px) {
     .nav-toggle {
       display: inline-block;
     }

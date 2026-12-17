@@ -41,10 +41,15 @@ motion; it reads as untrustworthy when asking for donations.
 
 ## Architecture & folder conventions
 
-- `src/pages/` — Home, About, Adopt, Our Family (`/family`), Intake, Contact, `/apply`
-  (standalone, not in nav), `/happy-tails` (paginated, 24/page), detail routes
-  `/adopt/[slug]` + `/family/[slug]`, 404.
-  Nav is exactly: Home · About · Adopt · Our Family · Intake · Contact (§3).
+- `src/pages/` — Home, About, Adopt, Foster (`/foster`, static), Our Family (`/family`),
+  Intake, Contact, `/apply` + `/foster/apply` (standalone, not in nav), `/happy-tails`
+  (paginated, 24/page), detail routes `/adopt/[slug]` + `/family/[slug]`, 404.
+  Nav is exactly: Home · About · Adopt · Foster · Our Family · Intake · Contact
+  (§3, amended 2026-12-16).
+- The adoption and foster applications are ONE form — `src/components/ApplicationForm.astro`
+  with a `mode` prop. Change a question there, never in a page. Fostering is not an
+  animal: it never goes in the `adoptables` collection.
+- `public/_redirects` — Cloudflare Pages edge redirects for retired URLs.
 - CMS media lives in shared root-relative folders — `src/assets/animals`,
   `src/assets/family`, `src/assets/highlights` (frontmatter: `../../assets/…`) — NEVER
   entry-relative: Sveltia's entry-delete sweeps everything in an entry-relative media

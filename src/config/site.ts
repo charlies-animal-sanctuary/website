@@ -19,6 +19,7 @@ export const site = {
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about' },
     { label: 'Adopt', href: '/adopt' },
+    { label: 'Foster', href: '/foster' }, // owner request 2026-12-16 (brief §3 amended)
     { label: 'Our Family', href: '/family' },
     { label: 'Intake', href: '/intake' },
     { label: 'Contact', href: '/contact' },
@@ -136,6 +137,56 @@ export const site = {
       // her words, from the dog application's intro (generalized to all animals)
       intro:
         'Please try to answer as honestly as possible — we try really hard to ensure a good fit, so everyone is happy. Every animal is unique in their needs, so this is not a test, just a starting point for open conversation.',
+    },
+
+    // Foster page (owner request 2026-12-16). The text is Katheryn's own, from
+    // the "Foster Application" entry she wrote in the CMS on 2026-12-14 —
+    // verbatim except ONE phrase: "the application attached to this listing"
+    // became "the application linked below" (it is no longer a listing).
+    // It speaks of dogs because that is who needs fosters right now; the form
+    // itself takes dogs, cats, or either, so widening the text later is a
+    // copy edit here and nothing else.
+    foster: {
+      title: 'Fostering',
+      paragraphs: [
+        'Foster homes are an incredibly important part of Charlie’s Animal Sanctuary. Every available foster home gives us the opportunity to welcome another dog into our care and help them on their journey towards finding a forever family.',
+        'We’re looking for compassionate, patient, and reliable individuals and families who are willing to provide a safe, loving temporary home for a dog in need.',
+        'Every dog comes to us with a different story. Some are young puppies who need help learning about the world, while others are adult dogs who may need time to decompress, build confidence, or experience the comforts of living in a home for the first time.',
+        'We understand that not every dog will be the right fit for every foster home. We want fostering to be a positive and rewarding experience for both you and the dog, so we’ll work with you to find a suitable match based on your experience, lifestyle, household, and comfort level.',
+        'All necessary supplies, food, and veterinary expenses are covered by Charlie’s Animal Sanctuary. We’ll also provide ongoing support throughout your fostering journey. What we ask of you is your time, patience, and a safe, loving home.',
+      ],
+      howToApplyHeading: 'How to apply',
+      howToApply: [
+        'To become a foster volunteer, please complete the application linked below. We use the same application for both adoption and fostering, so please answer all questions as they relate to welcoming a foster dog into your home.',
+        'In the Additional Questions/Comments section, please tell us a little more about your fostering preferences, including:',
+      ],
+      preferences: [
+        'The age of dogs you’re comfortable fostering, including puppies, adults, or seniors.',
+        'Your preferred size and energy level.',
+        'Your comfort level with dogs who have limited training, uncertain histories, or behavioural or medical needs.',
+        'Whether you would consider fostering a pregnant or nursing mother, or a litter of puppies.',
+        'Your availability and preferred length of foster commitment.',
+        'Any limitations or specific requirements within your household.',
+      ],
+      closing: [
+        'There is no expectation that you be comfortable with every type of dog. Being open and honest about your abilities and limitations helps us make the best possible match.',
+        'Fostering is a meaningful commitment, but it’s also an incredibly rewarding experience. You have the opportunity to watch a dog grow, learn, build trust, and ultimately find a family of their own.',
+        'You may only be part of their story for a little while, but the difference you make can last a lifetime.',
+      ],
+      applyLabel: 'Apply to foster',
+      // her graphic has its wording baked into the picture — the alt carries it
+      imageAlt:
+        'Dog foster application — general application for foster volunteers. Two photos: a sleepy black-and-tan puppy on a blanket, and a tan dog on a leash looking up.',
+
+      // /foster/apply — the same application as adoption, in foster mode
+      applyTitle: 'Foster application',
+      applyNote:
+        'This is the same application we use for adoption — please answer each question as it relates to welcoming a foster animal into your home.',
+      // the foster form's last box is named to match "the Additional
+      // Questions/Comments section" her text above points people to
+      commentsLabel: 'Additional questions/comments — including your fostering preferences',
+      commentsHint:
+        'Ages, sizes and energy levels you’re comfortable with, your availability, anything about your household…',
     },
 
     // §10 form privacy note — shown under every form

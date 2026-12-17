@@ -9,6 +9,7 @@
 > - **2026-07-11 (§4b):** residents' `featured` field removed — no template ever consumed it, so it was a silent no-op toggle in the CMS. The homepage featured spot is adoptables-only per §3.
 > - **2026-07-12 (§5, owner feedback):** adopted photos are no longer dimmed — semi-transparency over the dark Happy Tails band read as washed-out/broken. Photos stay full colour; the "Adopted" banner and "Found their home {Month Year}" line carry the status. Happy Tails is a celebration wall, not an archive.
 > - **2026-08-11 (§4a/§5, owner request):** fourth status **"Coming soon"** — in the rescue but not adoptable yet (recovering, too young). Shows in the Adopt grid (after Available, before Pending) with a "Coming soon" pill, no apply button, donate button kept; detail page adds a sex-correct "we're getting her/him/them healthy first" note. Flips to Available when ready.
+> - **2026-12-16 (§3/§7, owner request):** **Foster** gets its own static page and a seventh nav item, right after Adopt. One button, "Apply to foster", opens `/foster/apply` — the same application as adoption in foster mode (no single animal; dogs, cats, or either; its own email subject). Fostering is not an animal: it never lives in the `adoptables` collection.
 
 ---
 
@@ -43,16 +44,17 @@ The site has three jobs, in priority order:
 
 ## 3. Information architecture
 
-Top-level nav (keep to these 6): **Home · About · Adopt · Our Family · Intake · Contact**
+Top-level nav (keep to these 7): **Home · About · Adopt · Foster · Our Family · Intake · Contact** *(amended 2026-12-16 — Foster added at the owner's request; originally 6)*
 
 Content ownership:
-- **Static (developer-owned, in repo):** Home, About, Intake, Contact.
+- **Static (developer-owned, in repo):** Home, About, Foster, Intake, Contact.
 - **CMS (owner-editable, no code):** Adopt → `adoptables` collection; Our Family → `residents` collection; Home photo strip → `highlights` collection *(amended 2026-07-04)*.
 
 Page contents:
 - **Home:** hero (short silent looped clip with poster fallback, *or* one strong still) + primary CTAs (Adopt / Donate); a featured animal or two (`featured: true`); an embedded "Watch our story" YouTube video; an Instagram gallery strip; a donate call-to-action band; footer.
 - **About:** the rescue's story and mission (first-person, warm). Static.
 - **Adopt:** see §5. Available animals up top; adopted animals flow into a "Happy Tails" archive. Each animal also has its own **detail page**.
+- **Foster** *(added 2026-12-16)*: the owner's call for foster homes — her text, her graphic, and one `Apply to foster` button → `/foster/apply`. Static copy.
 - **Our Family:** the owner's permanent, non-adoptable residents. Same card look as Adopt, minus status/apply. Each resident also has a detail page.
 - **Intake:** how to surrender/report an animal + a surrender form (emails the owner). Static copy.
 - **Contact:** contact form + `Peterborough, ON` + social links (Instagram, YouTube). **Do not publish a home address** — city / service area only.
@@ -254,10 +256,11 @@ White line-art logo (provided) sits on Ebony dark sections. Create a recolored *
 
 - **Instagram gallery** *(amended 2026-07-04 — Behold superseded)*: the strip renders the owner-curated `highlights` collection (~6–12 tiles; each links to its Instagram post) plus a "Follow on Instagram" button. She updates it in the same admin where she manages animals. The original Behold JSON-feed plan stays on the shelf as a 10-minute upgrade if auto-updating is ever wanted.
 - **YouTube:** channel `@CharliesAnimalSanctuary`. One embedded "Watch our story" on Home and/or About using `youtube-nocookie.com`, click-to-play, no autoplay-with-sound. Optional: a Shorts strip.
-- **Forms (two, both one-way to owner's inbox):**
+- **Forms (all one-way to owner's inbox):**
   - *Adoption application* — reached from `Apply to adopt {name}` → `/apply?pet={slug}`; the form reads the `pet` query param and pre-fills "which animal are you applying for."
+  - *Foster application* *(added 2026-12-16)* — reached from the Foster page → `/foster/apply`. The same questions as the adoption application (one shared component, so they cannot drift), minus "which animal"; its emails carry a "Foster application" subject.
   - *Intake / surrender* — on the Intake page; someone bringing an animal *to* the rescue.
-  - Both POST to `FORM_SERVICE_ENDPOINT`; notifications go to `OWNER_EMAIL`, `reply-to` = submitter. Add a honeypot for spam.
+  - All POST to `FORM_SERVICE_ENDPOINT`; notifications go to `OWNER_EMAIL`, `reply-to` = submitter. Add a honeypot for spam.
 - **Donations:** single `DONATE_URL` in site config, dropped into every card's secondary button and the header/footer donate button.
 - **Hero media:** if using video, a short (≤ ~5s), compressed, muted, autoplay, looped clip with a poster-image fallback; fall back to the still under reduced-motion.
 - **Social share / Open Graph:** every page sets Open Graph + Twitter-card meta (title, description, image). Animal detail pages use that animal's photo as the share image and the animal's name in the title, so sharing a specific animal on Facebook or in a text shows *that animal*, not a blank card. Provide a default site OG image for pages without one. High-leverage for a rescue that grows by sharing.

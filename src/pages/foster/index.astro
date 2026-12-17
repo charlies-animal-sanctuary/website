@@ -1,0 +1,105 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config/site';
+// developer-owned copy of her graphic — never import from CMS-managed media
+// folders (an owner edit there could break the build)
+import fosterGraphic from '../../assets/foster/foster-application.png';
+
+const { foster } = site.copy;
+
+// sharing the Foster link shows her graphic, not the generic site card
+// (jpeg: LinkedIn/WhatsApp link scrapers don't render webp og:images)
+const ogPhoto = await getImage({ src: fosterGraphic, width: 1080, format: 'jpeg' });
+---
+
+<BaseLayout title={foster.title} description={foster.paragraphs[0]} ogImage={ogPhoto.src}>
+  <section class="section">
+    <div class="container">
+      <h1>{foster.title}</h1>
+      <div class="foster-grid">
+        <div class="foster-media">
+          <Image
+            src={fosterGraphic}
+            alt={foster.imageAlt}
+            width={1000}
+            widths={[480, 800, 1000]}
+            sizes="(max-width: 800px) 92vw, 40vw"
+            loading="eager"
+            fetchpriority="high"
+            class="foster-photo"
+          />
+        </div>
+        <div class="foster-text">
+          {foster.paragraphs.map((p) => <p>{p}</p>)}
+
+          <h2>{foster.howToApplyHeading}</h2>
+          {foster.howToApply.map((p) => <p>{p}</p>)}
+          <ul class="preferences">
+            {foster.preferences.map((item) => <li>{item}</li>)}
+          </ul>
+
+          {foster.closing.map((p) => <p>{p}</p>)}
+
+          <div class="cta-row">
+            <a class="btn btn--primary" href="/foster/apply">{foster.applyLabel}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .foster-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--space-5);
+    align-items: start;
+    margin-top: var(--space-4);
+  }
+
+  /* the text runs long — keep her graphic in view beside it on wide screens */
+  .foster-media {
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .foster-photo {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+    border: var(--border-hairline);
+  }
+
+  .foster-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .foster-text h2 {
+    margin-top: var(--space-3);
+  }
+
+  .preferences {
+    padding-left: 1.2em;
+    max-width: 65ch;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .cta-row {
+    margin-top: var(--space-2);
+  }
+
+  @media (max-width: 800px) {
+    .foster-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .foster-media {
+      position: static;
+    }
+  }
+</style>

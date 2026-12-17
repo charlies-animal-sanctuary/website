@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects (served at the edge; one rule per line).
+#
+# The foster call-out first went live as an "animal" in the Adopt grid
+# (2026-12-14) before getting its own page — keep any link shared in those
+# two days working.
+/adopt/foster-application /foster/ 301
+/adopt/foster-application/ /foster/ 301

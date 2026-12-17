@@ -2,7 +2,7 @@
 
 Rules live in [CLAUDE.md](CLAUDE.md); this file is only status, decisions, and open
 questions. Update at every phase gate and every real decision — a stale log is worse
-than none. **Last updated: 2026-07-11.**
+than none. **Last updated: 2026-12-16.**
 
 ## Where we are
 
@@ -155,6 +155,41 @@ synced same commit; ADMIN-GUIDE + brief §4a/§5 amended. Verified locally with
 a throwaway Female test entry (pill, ordering, "her" pronoun, no apply) —
 entry deleted before commit. Owner must refresh the admin tab to see the new
 dropdown option.
+
+**2026-12-16 — Foster page (owner request).** On 2026-12-14 Katheryn published
+a "Foster Application" as an adoptable animal — the only tool she had. The
+animal template mislabelled it ("Dog · Unknown · Any", "Apply to adopt Foster
+Application", "Help feed Foster Application") and ran her bullet list together
+as one paragraph. She asked for its own section under Adopt, same text, same
+picture, one "Apply to Foster" button to the same form. Built:
+- **`/foster`** — static, developer-owned; seventh nav item after Adopt (brief
+  §3 amended). Her text verbatim except one phrase ("the application attached
+  to this listing" → "linked below"); her graphic uncropped (developer-owned
+  copy in `src/assets/foster/`; her original upload stays in the CMS media
+  folder — a stale admin tab can still list it, and a missing file there is
+  what froze the site on 2026-07-12). Shares show her graphic (og:image).
+- **`/foster/apply`** — the same application in foster mode. The questions
+  moved into one shared `ApplicationForm` component (`mode="adopt" | "foster"`)
+  so the two can never drift; adoption's field names are unchanged, checked
+  field-for-field. Foster mode drops "which animal", asks "Dogs, cats, or
+  either?" (Either shows both species sections — owner-side decision: don't
+  lock fostering to dogs), says "on board with fostering", labels the last box
+  "Additional questions/comments" to match her text, and sends with subject
+  "Foster application — website" so her inbox tells the two apart.
+- **Animal entry deleted** (a mis-filed entry, not an adoption — the one case
+  deletion is for) + `public/_redirects` sends the two-day-old
+  `/adopt/foster-application` link to `/foster/`.
+- **Header breakpoint 800 → 860px**: seven links + Donate need ~834px for one
+  row (measured), so iPad-portrait widths get the Menu button rather than a
+  wrapped two-row header.
+Verified locally: both pages at desktop/tablet/phone, species toggling, the
+adoption form's prefill regression (`/apply?pet=ace`), build + contrast gate
+green (35 pages). NOT verified: a real foster submission (it would email her
+inbox — same form shell as the live adoption form) and the redirect (edge-only;
+check on the live site after deploy). For her OK: the one-phrase edit, the
+form-page line "…welcoming a foster animal into your home" (her sentence, made
+species-neutral), and the hint text in the last box. Foster text is now
+developer-owned — wording changes come through Faraaz.
 
 ## Phase log (brief §8)
 
