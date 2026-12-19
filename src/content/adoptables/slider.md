@@ -31,6 +31,6 @@ bio: |-
   My first chapter didn't quite go as planned, but that hasn't changed my love for people or my enthusiasm for life. I've got a whole lifetime of adventures, cuddles, and love ahead of me, and I'm hoping to find someone who wants to share all of that with me.
 temperament: []
 adoption_fee: $650 - includes spay and microchip
-adopted_date: ''
-featured: true
+adopted_date: 2026-12-18T19:05:00
+featured: false
 ---
