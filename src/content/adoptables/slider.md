@@ -4,7 +4,7 @@ species: Dog
 sex: Female
 age: 6 Months
 size: ''
-status: Pending
+status: Adopted
 photo: ../../assets/animals/IMG_20261207_195511.jpg
 gallery:
   - ../../assets/animals/IMG_20261207_195506.jpg
